@@ -229,27 +229,9 @@ Configured Ingress hostnames:
 - [ ] **CI/CD Pipeline** via GitHub Actions (build, test, Trivy scan, container publish)
 - [ ] **Payment & Notification Microservices** to complete the checkout saga
 
----
 
-## 👨‍💻 Engineering Leadership & Author
 
-<table>
-  <tr>
-    <td width="160" align="center">
-      <img src="docs/images/principal-engineer.jpg" width="140" style="border-radius: 12px;" alt="Ayush Tiwari - Principal Engineer & Systems Architect" />
-    </td>
-    <td>
-      <h3>Ayush Tiwari</h3>
-      <p><strong>Principal Systems Engineer &amp; Architect</strong></p>
-      <p>
-        Designing resilient, event-driven distributed systems, cloud-native microservices, and zero-trust architectures.
-      </p>
-      <p>
-        📧 <a href="mailto:iamayush522@gmail.com">iamayush522@gmail.com</a>
-      </p>
-    </td>
-  </tr>
-</table>
+
 
 ---
 
