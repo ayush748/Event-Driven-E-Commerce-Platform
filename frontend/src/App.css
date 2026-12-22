@@ -1,0 +1,416 @@
+/* =========================
+   DESIGN TOKENS
+========================= */
+:root {
+  --bg: #f5f7fb;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --text: #111827;
+  --border: #e5e7eb;
+
+  --primary: #2563eb;
+  --danger: #dc2626;
+
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* =========================
+   BASE
+========================= */
+body {
+  margin: 0;
+  background: var(--bg);
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text);
+}
+
+/* =========================
+   LAYOUT
+========================= */
+.app-shell {
+  width: min(1100px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 24px 0 40px;
+}
+
+.page-panel {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+  position: relative;
+}
+
+.page-container {
+  margin-top: 0.75rem;
+}
+
+/* =========================
+   HEADER / NAV
+========================= */
+.app-header {
+  margin-bottom: 1.25rem;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+/* modern header variant */
+.app-header-modern {
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+/* top row */
+.header-top {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+/* brand */
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.brand-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.brand-subtitle {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* auth area */
+.header-actions {
+  display: flex;
+  align-items: center;
+}
+
+/* nav pills */
+.page-tabs,
+.nav-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.nav-pill {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text);
+  padding: 0.45rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: 0.15s ease;
+}
+
+.nav-pill:hover {
+  background: #f3f4f6;
+}
+
+.nav-pill.active {
+  background: var(--primary);
+  color: white;
+}
+
+/* =========================
+   TYPOGRAPHY HELPERS
+========================= */
+.section-subtitle {
+  color: var(--muted);
+  margin-top: 0.2rem;
+  font-size: 0.92rem;
+}
+
+.message {
+  margin-top: 1rem;
+  font-size: 0.92rem;
+}
+
+.message.error {
+  color: var(--danger);
+}
+
+/* =========================
+   TABLE
+========================= */
+.orders-table th,
+.orders-table td {
+  vertical-align: middle;
+}
+
+/* =========================
+   STATUS BADGES
+========================= */
+.status-badge {
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.status-created {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.status-cancelled {
+  background: #fee2e2;
+  color: var(--danger);
+}
+
+/* =========================
+   INVENTORY ITEM DETAILS / ORDER DETAILS / GRID
+========================= */
+.order-grid, .inventoryItem-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.8rem;
+}
+
+.order-field, .inventoryItem-field {
+  background: #f9fafb;
+  border-radius: 10px;
+  padding: 0.8rem;
+}
+
+.order-field-label, .inventoryItem-field-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 0.2rem;
+}
+
+/* compact variant */
+.compact-field {
+  padding: 0.65rem 0.75rem;
+}
+
+/* =========================
+   BUTTONS / COPY
+========================= */
+.copy-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  padding: 0.15rem 0.35rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.copy-btn:hover {
+  color: var(--text);
+}
+
+/* =========================
+   HOME CARDS
+========================= */
+.info-card {
+  height: 100%;
+  border: none;
+  border-radius: 14px;
+  background: #f9fafb;
+  transition: transform 0.15s ease;
+}
+
+.info-card:hover {
+  transform: translateY(-2px);
+}
+
+/* =========================
+   HERO
+========================= */
+.hero-section {
+  padding-bottom: 0.5rem;
+}
+
+.hero-title {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 0.7rem;
+}
+
+.hero-text {
+  color: #4b5563;
+  max-width: 760px;
+  line-height: 1.6;
+}
+
+/* =========================
+   UTIL
+========================= */
+.page-header,
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 720px) {
+  .app-shell {
+    width: min(100% - 20px, 1100px);
+  }
+
+  .header-top {
+    align-items: flex-start;
+  }
+
+  .page-tabs {
+    gap: 0.25rem;
+  }
+}
+
+/* =========================
+   SPINNER / LOADING
+========================= */
+
+.loading-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  z-index: 10;
+}
+
+.spinner-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.loading-text {
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+/* =========================
+   AUTH / USER MENU
+========================= */
+
+.header-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+}
+
+.user-menu {
+  position: relative;
+}
+
+.user-menu-trigger {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  padding: 0.45rem 0.6rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.user-menu-trigger:hover {
+  background: #f3f4f6;
+}
+
+.user-menu-chevron {
+  font-size: 0.65rem;
+  color: var(--muted);
+  margin-top: 1px;
+}
+
+.user-dropdown {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  width: 220px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  z-index: 100;
+}
+
+.user-dropdown-header {
+  padding: 0.85rem 1rem;
+}
+
+.user-dropdown-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.user-dropdown-email {
+  margin-top: 0.2rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-dropdown-divider {
+  height: 1px;
+  background: var(--border);
+}
+
+.user-dropdown-item {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  padding: 0.7rem 1rem;
+  text-align: left;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.user-dropdown-item:hover {
+  background: #f3f4f6;
+  color: var(--danger);
+}
+
+.login-button {
+  border: 1px solid var(--primary);
+  background: var(--primary);
+  color: white;
+  padding: 0.45rem 0.9rem;
+  border-radius: 7px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.login-button:hover {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+}
